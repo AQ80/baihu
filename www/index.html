@@ -101,10 +101,30 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 #ovNew .btns{gap:10px}
 #ovNew .b{flex:1;width:auto;min-width:0}
 .shield{background:linear-gradient(180deg,#5fc8ff,#1d6fd1);color:#fff}
-.b[hidden],.inp[hidden]{display:none}
+.b[hidden],.inp[hidden],.sheet[hidden],#lotHint[hidden],#lotWarn[hidden]{display:none}
+#lotWarn{max-width:320px;font-size:14px;font-weight:700;color:#ffb3b3;margin-top:-4px}
+.inp.dup{border-color:#ff5a6e;background:rgba(255,90,110,.12)}
 .shp{display:none;margin-left:2px;padding:3px 10px;border-radius:999px;background:linear-gradient(180deg,#5fc8ff,#1d6fd1);color:#fff;font-weight:900;font-size:13px}
 .shp.on{display:inline-block}
 .shRow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px;max-width:94vw;min-height:0}
+.jqk{font:inherit;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(243,210,122,.5);border-radius:999px;padding:8px 16px}
+.jqk.on{background:linear-gradient(180deg,#5fc8ff,#1d6fd1);border-color:#bfe6ff}
+.who{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin-bottom:6px}
+.who b{font-size:clamp(30px,9vw,44px);font-weight:900;line-height:1.15;padding:4px 16px;border-radius:16px;color:#fff;background:linear-gradient(180deg,#ff6b6b,#c0182f);box-shadow:0 6px 20px rgba(255,60,80,.5);animation:whoIn .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes whoIn{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.whoU{display:block;font-size:clamp(20px,6vw,26px);font-weight:900;color:#ffd36b;letter-spacing:.04em}
+.ov#ovLot{justify-content:safe center;overflow-y:auto;gap:12px}
+#ovLot .lotL .pl{font-size:12px;padding:3px 9px}
+.shRow.many{gap:4px}.shRow.many .pl{font-size:12px;padding:3px 8px}
+@media (max-height:720px){.lotC{width:86px}#ovLot{gap:9px}#ovLot h2{font-size:24px}}
+.lotC{position:relative;width:118px;aspect-ratio:5/7;margin:0 auto}
+.lotN{font-size:clamp(22px,6.5vw,28px);font-weight:900;color:var(--beer)}
+.lotL{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:94vw}
+.pl{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(243,210,122,.45);color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
+.pl b{color:var(--beer);margin-left:4px}
+.pl.hit{background:linear-gradient(180deg,#ff6b6b,#c0182f);border-color:#ffb3b3}
+#ovNew .modes{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+#ovNew .modes small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-top:3px}
 .shc{padding:4px 11px;border-radius:999px;background:linear-gradient(180deg,#5fc8ff,#1d6fd1);color:#fff;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .inp{width:min(80vw,300px);font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(243,210,122,.6);background:rgba(255,255,255,.08);color:#fff;outline:none;text-align:center}
 .inp{text-transform:uppercase}
@@ -171,9 +191,20 @@ html{touch-action:manipulation}
 
 <div class="ov" id="ovRes"><div class="big" id="rEm"></div><div class="eq" id="rEq"></div><h2 id="rTitle"></h2><p id="rText"></p><input class="inp" id="rName" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Hãy nhập tên của bạn" hidden><button class="b go" id="rOk"></button><div id="rShields"></div></div>
 <div class="ov" id="ovPass"><div class="big">📱➜</div><h2 style="font-size:clamp(24px,7vw,34px);background:none;color:#fff;animation:none">Chuyền máy cho người bên phải</h2><button class="b go" id="pOk">Tôi cầm máy rồi</button></div>
-<div class="ov" id="ovNew"><div class="sheet" style="text-align:center"><h3>Bắt đầu ván mới?</h3><p style="color:var(--muted);margin:0 0 16px">Xáo lại bộ bài, đưa hũ về 0 và xoá hết khiên.</p>
-  <div class="btns"><button class="b gray" id="noNew" style="font-size:16px;padding:12px">Huỷ</button><button class="b go" id="yesNew" style="font-size:16px;padding:12px">Ván mới</button></div></div></div>
-<div class="ov" id="ovHelp"><div class="sheet"><h3>Luật chơi Bài Hũ</h3>
+<div class="ov" id="ovNew"><div class="sheet" style="text-align:center"><h3 id="newH">Bắt đầu ván mới?</h3><p id="newP" style="color:var(--muted);margin:0 0 14px">Chọn kiểu chơi. Bộ bài được xáo lại từ đầu.</p>
+  <div class="modes"><button class="b go" id="yesNew" style="font-size:17px;padding:12px">💣 Bài Hũ<small>Luật đôi, 7–8–9 nút, hũ nổ</small></button>
+  <button class="b go" id="yesLot" style="font-size:17px;padding:12px">🎟️ Rút Thăm<small>Mỗi người giữ 1 số – ra tổng số nào, người đó uống</small></button></div>
+  <div class="btns"><button class="b gray" id="noNew" style="font-size:16px;padding:12px">Huỷ</button></div></div></div>
+<div class="ov" id="ovLot"><h2 style="font-size:clamp(24px,7vw,34px)">🎟️ RÚT THĂM</h2>
+  <div class="lotL" id="lotL"></div>
+  <div id="lotHint" style="max-width:360px;font-size:14px;line-height:1.4;color:#cfe0e6">Mỗi người rút 1 lá, nút của lá là số của mình (10 J Q K = 10). Lật bài ra tổng mấy nút thì người giữ số đó uống.</div>
+  <div class="lotC" id="lotC"></div><div class="lotN" id="lotN">Lần lượt nhập tên rồi rút 1 lá</div>
+  <input class="inp" id="lotName" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Tên người rút">
+  <div id="lotWarn" hidden></div>
+  <button class="jqk" id="lotJQK"></button>
+  <button class="b go" id="lotDraw">Rút thăm</button>
+  <button class="b gray" id="lotGo" style="font-size:17px;padding:12px" hidden>Đủ người, bắt đầu chơi ➜</button></div>
+<div class="ov" id="ovHelp"><div class="sheet" id="helpHu"><h3>Luật chơi Bài Hũ</h3>
   <div style="margin:0 0 8px;padding:8px 12px;border-radius:12px;background:rgba(243,210,122,.12);border:1px solid rgba(243,210,122,.35)">🍺 <b>Luật ly:</b> ly của cả bàn luôn đầy 100% trước mỗi lần lật bài.<br>💣 Đặt 1 ly trống giữa bàn làm <b>HŨ NỔ</b>.</div>
   <div>Bộ bài 52 lá, tính nút kiểu <b>bài cào</b>: A = 1, 2–9 giữ nguyên, 10 J Q K = 0. Cộng 2 lá, lấy hàng đơn vị (vd 8 + 5 = 13 → 3 nút). Hai bên Trái, Phải mỗi bên có 1 lá ngửa.</div>
   <div style="margin-top:6px">Đến lượt: chạm giữ lá úp ở giữa, kéo sang <b>Trái</b> hoặc <b>Phải</b> rồi thả tay. Lá bài tự lật và bay về bên đó. Lá mới <b>cộng lá ngửa bên kia</b> ra số nút:</div>
@@ -190,6 +221,17 @@ html{touch-action:manipulation}
    <tr><td>Còn lại</td><td>✅ An toàn · chuyền máy</td></tr>
   </table>
   <div style="margin-top:8px;color:var(--muted)">💡 <b>Mẹo:</b> kéo bên nào là đè lá bên đó. Lá kia ở lại gài người kế tiếp. Hãy cân nhắc các khả năng ra bài để né phạt, được chỉ định và gài người sau.</div>
+</div>
+<div class="sheet" id="helpLot" hidden><h3>Luật chơi Rút Thăm</h3>
+  <div style="margin:0 0 8px;padding:8px 12px;border-radius:12px;background:rgba(243,210,122,.12);border:1px solid rgba(243,210,122,.35)">🍺 <b>Luật ly:</b> ly của cả bàn luôn đầy 100% trước mỗi lần lật bài.</div>
+  <div><b>1. Rút thăm đầu ván:</b> lần lượt từng người nhập tên rồi rút 1 lá từ bộ 52 lá. Nút của lá đó là <b>số của mình</b> cả ván: A = 1, 2–9 giữ nguyên, 10 J Q K = 10. Nhiều người có thể trùng số.</div>
+  <div style="margin-top:6px"><b>2. Bộ bài lật:</b> chơi đủ 52 lá, hoặc chọn <b>bỏ J Q K</b> (còn 40 lá) ở màn rút thăm để số 10 bớt ra.</div>
+  <div style="margin-top:6px"><b>3. Lật bài:</b> y như Bài Hũ. Chạm giữ lá úp ở giữa, kéo sang <b>Trái</b> hoặc <b>Phải</b>. Lá mới <b>cộng lá ngửa bên kia</b>, lấy hàng đơn vị ra số nút (vd 8 + 5 = 13 → 3 nút). Tổng tròn chục (vd 3 + 7, 10 + K) tính là <b>10 nút</b>.</div>
+  <table>
+   <tr><td>Trúng số</td><td>🍺 Ra mấy nút thì <b>người giữ số đó uống</b>. Trùng số thì cùng uống.</td></tr>
+   <tr><td>Không ai</td><td>✅ Không ai giữ số đó: an toàn.</td></tr>
+   <tr><td>Lượt</td><td>📱 Lật xong luôn chuyền máy cho người kế tiếp.</td></tr>
+  </table>
 </div><button class="b go" id="helpOk">Đã hiểu</button></div>
 
 <script>
@@ -204,8 +246,8 @@ const HALF=`<svg viewBox="0 0 40 48" style="width:1.15em;height:1.15em;vertical-
 let S;
 function rnd(n){const r=new Uint32Array(1);crypto.getRandomValues(r);return r[0]%n}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function newDeck(ex=[]){const d=[];for(let v=1;v<=13;v++)for(let s=0;s<4;s++)if(!ex.some(c=>c&&c[0]===v&&c[1]===s))d.push([v,s]);return shuffle(d)}
-function fresh(){const d=newDeck();return{deck:d,L:[d.pop()],R:[d.pop()],hu:0}}
+function newDeck(ex=[],noFace=false){const d=[];for(let v=1;v<=(noFace?10:13);v++)for(let s=0;s<4;s++)if(!ex.some(c=>c&&c[0]===v&&c[1]===s))d.push([v,s]);return shuffle(d)}
+function fresh(mode,noFace){const d=newDeck([],noFace);return{deck:d,L:[d.pop()],R:[d.pop()],hu:0,mode:mode||'hu',players:[],noJQK:!!noFace}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.deck&&x.L&&x.R)return x}catch(e){}return fresh()}
 S=load();if(S.sh){S.shields=(S.shields||[]).concat(Array(S.sh).fill('Trùm Hũ'));delete S.sh;}
@@ -217,7 +259,8 @@ function cardEl(c,up=true,rot=0){const d=document.createElement('div');d.classNa
 function drawPile(id,arr){const el=$(id);[...el.querySelectorAll('.cd')].forEach(x=>x.remove());
   arr.slice(-3).forEach((c,i,a)=>{const k=arr.length-a.length+i;el.insertBefore(cardEl(c,true,((k*37)%11)-5),el.querySelector('.lbl'))})}
 function topOf(side){const a=S[side];return a[a.length-1]}
-function streak(){const h=S.hu||0;
+function streak(){if(S.mode==='lot'){$('shRow').classList.toggle('many',(S.players||[]).length>8);$('shRow').innerHTML=(S.players||[]).map(p=>`<span class="pl">${esc(p.n)}<b>${p.v}</b></span>`).join('');return}
+  const h=S.hu||0;
   const fuse=[[62,30,74,14,86,10],[62,30,70,20,78,15],[62,30,66,25,69,22]][Math.min(h,2)];
   const tip=[fuse[4],fuse[5]];
   const glow=['rgba(255,255,255,.7)','rgba(255,110,30,.45)','rgba(255,60,20,.85)'][Math.min(h,2)];
@@ -232,9 +275,11 @@ function streak(){const h=S.hu||0;
     ${h?`<g class="spark"><circle cx="${tip[0]}" cy="${tip[1]}" r="5.5" fill="#ffe36b"/><circle cx="${tip[0]}" cy="${tip[1]}" r="9" fill="#ff8a1e" opacity=".55"/>
     ${[0,60,120,180,240,300].map(a=>`<line x1="${tip[0]}" y1="${tip[1]}" x2="${(tip[0]+Math.cos(a*Math.PI/180)*12).toFixed(1)}" y2="${(tip[1]+Math.sin(a*Math.PI/180)*12).toFixed(1)}" stroke="#ffd23a" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>`:''}
     ${[0,1,2].map(i=>`<circle cx="${32+i*12}" cy="62" r="3.6" fill="${i<h?'#ff4a2a':'rgba(255,255,255,.18)'}"/>`).join('')}`;
-  $('huL').innerHTML=`HŨ NỔ · <b>${h}/3</b>`;const L=S.shields||[];$('shRow').innerHTML=L.map(n=>`<span class="shc">🛡️ ${esc(n)}</span>`).join('')}
+  $('huL').innerHTML=`HŨ NỔ · <b>${h}/3</b>`;const L=S.shields||[];$('shRow').classList.remove('many');$('shRow').innerHTML=L.map(n=>`<span class="shc">🛡️ ${esc(n)}</span>`).join('')}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function render(){drawPile('pL',S.L);drawPile('pR',S.R);$('deckN').textContent=`Còn ${S.deck.length} lá`;streak()}
+function render(){drawPile('pL',S.L);drawPile('pR',S.R);$('deckN').textContent=`Còn ${S.deck.length} lá`;
+  const lot=S.mode==='lot';$('hu').style.display=lot?'none':'';document.querySelector('.title').textContent=lot?'RÚT THĂM':'BÀI HŨ';
+  streak()}
 
 // sound
 let ac;function A(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac}
@@ -252,6 +297,9 @@ const EMC={};function emo(e){if(!EMC[e]){const c=document.createElement('canvas'
 function loop(){fc.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.l>0&&p.y<fx.height+60);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.4;p.r+=p.vr;p.l-=.01;fc.globalAlpha=Math.min(1,p.l*2);fc.setTransform(Math.cos(p.r),Math.sin(p.r),-Math.sin(p.r),Math.cos(p.r),p.x,p.y);fc.drawImage(emo(p.e),-p.s/2,-p.s/2,p.s,p.s)}fc.setTransform(1,0,0,1,0,0);fc.globalAlpha=1;raf=parts.length?requestAnimationFrame(loop):null}
 
 function judge(n,o){
+  if(S.mode==='lot'){const s=NUT(n,o)||10,who=(S.players||[]).filter(p=>p.v===s).map(p=>p.n);
+    return who.length?{em:'🍺',t:`${s} NÚT!`,x:`${who.join(', ')} uống!`,who,lv:who.length>1?3:2,lot:1}
+                     :{em:'✅',t:`${s} NÚT – KHÔNG AI`,x:`Không ai giữ số ${s}. An toàn, chuyển máy!`,safe:1,lot:1};}
   if(n===o){
     if(n>=11)return{em:'🍻',t:`ĐÔI ${RK[n-1]}!`,x:'Cả bàn cụng ly, uống 50% – kể cả mình!',lv:3,self:1,all:1};
     if(n===1)return{em:'👉',t:'ĐÔI A!',x:'Chỉ định 3 người uống.',lv:2};
@@ -269,7 +317,7 @@ function judge(n,o){
 let busy=false;
 function play(side,f0){
   if(busy&&!f0)return;busy=true;$('hint').classList.add('off');setIdle(false);
-  if(!S.deck.length)S.deck=newDeck([topOf('L'),topOf('R')]);
+  if(!S.deck.length)S.deck=newDeck([topOf('L'),topOf('R')],!!S.noJQK);
   const card=S.deck.pop(),other=topOf(side==='L'?'R':'L');
   // fly from deck to pile
   const board=$('board'),bR=board.getBoundingClientRect(),dR=$('deck').getBoundingClientRect(),pR=$(side==='L'?'pL':'pR').getBoundingClientRect();
@@ -282,10 +330,10 @@ function play(side,f0){
     f.firstChild.classList.add('up');
   }));
   setTimeout(()=>{
-    slap();f.remove();S[side].push(card);if(S[side].length>30)S[side].shift();
+    slap();f.remove();S.started=1;S[side].push(card);if(S[side].length>30)S[side].shift();
     const r=judge(card[0],other[0]);
     let bonus=false;
-    if(!r.safe&&NUT(card[0],other[0])===7&&card[0]!==other[0]){S.hu=(S.hu||0)+1;if(S.hu>=3){bonus=true;S.hu=0}$('hu').classList.add('bump');setTimeout(()=>$('hu').classList.remove('bump'),600)}
+    if(!r.lot&&!r.safe&&NUT(card[0],other[0])===7&&card[0]!==other[0]){S.hu=(S.hu||0)+1;if(S.hu>=3){bonus=true;S.hu=0}$('hu').classList.add('bump');setTimeout(()=>$('hu').classList.remove('bump'),600)}
     save();render();
     // highlight sum
     const hot=$(side==='L'?'pR':'pL');hot.classList.add('hot');setTimeout(()=>hot.classList.remove('hot'),1200);
@@ -294,12 +342,12 @@ function play(side,f0){
 }
 function result(r,card,other,bonus){
   const ov=$('ovRes');ov.classList.toggle('safe',!!r.safe);
-  const is7=!r.safe&&card[0]!==other[0]&&NUT(card[0],other[0])===7;
+  const is7=!r.lot&&!r.safe&&card[0]!==other[0]&&NUT(card[0],other[0])===7;
   if(is7&&!bonus){$('rEm').innerHTML=`<svg viewBox="0 0 100 100" style="width:96px;height:96px;overflow:visible">${$('huSvg').innerHTML}</svg>`;}
   else if(r.em==='HALF'&&!bonus)$('rEm').innerHTML=HALF.replace('width:1.15em;height:1.15em','width:84px;height:100px');
   else $('rEm').textContent=bonus?'💥':r.em;
-  $('rEq').style.display=card[0]===other[0]?'none':'';
-  $('rEq').innerHTML=card[0]===other[0]?'':(()=>{const f=c=>`<span style="font-family:Georgia,'Times New Roman',serif;color:${SU[c[1]][1]?'#ff5a6e':'#fff'}">${RK[c[0]-1]}${SU[c[1]][0]}\uFE0E</span>`;return`<b>${f(card)}</b> + <b>${f(other)}</b>`})();
+  const showEq=r.lot||card[0]!==other[0];$('rEq').style.display=showEq?'':'none';
+  $('rEq').innerHTML=!showEq?'':(()=>{const f=c=>`<span style="font-family:Georgia,'Times New Roman',serif;color:${SU[c[1]][1]?'#ff5a6e':'#fff'}">${RK[c[0]-1]}${SU[c[1]][0]}\uFE0E</span>`;return`<b>${f(card)}</b> + <b>${f(other)}</b>`})();
   $('rTitle').textContent=bonus?'7 NÚT LẦN 3':r.t;
   $('rText').textContent=bonus?'💥 HŨ NỔ! Rót đầy HŨ NỔ và uống cạn, xong lật tiếp.':r.x;
   $('rOk').textContent=r.again?'Xong, lật tiếp':'NGƯỜI KẾ TIẾP ➜';
@@ -321,6 +369,7 @@ function result(r,card,other,bonus){
     };
   }
   delete $('rText').dataset.used;
+  if(r.who)$('rText').innerHTML=`<span class="who">${r.who.map(n=>`<b>${esc(n)}</b>`).join('')}</span><span class="whoU">UỐNG! 🍺</span>`;
   ov.classList.add('show');
   if(r.safe)sSafe();else{(bonus||r.lv>=3)?sBig():sHit(r.lv);$('board').classList.add('shake');setTimeout(()=>$('board').classList.remove('shake'),900);navigator.vibrate&&navigator.vibrate(60);
     if(bonus||r.lv>=3)burst(r.trum?['👑','🛡️','✨','🍻']:bonus?['🔥','🍺','💥']:['🍺','🍻','✨'],r.trum?50:32);if(r.trum)navigator.vibrate&&navigator.vibrate([80,60,80,60,200]);}
@@ -363,7 +412,7 @@ addEventListener('resize',drawGuide);
 let drag=null;const deckEl=$('deck');
 deckEl.addEventListener('pointerdown',e=>{
   if(busy||drag)return;e.preventDefault();A();
-  if(!S.deck.length)S.deck=newDeck([topOf('L'),topOf('R')]);
+  if(!S.deck.length)S.deck=newDeck([topOf('L'),topOf('R')],!!S.noJQK);
   const board=$('board'),bR=board.getBoundingClientRect(),dR=deckEl.getBoundingClientRect();
   const f=cardEl(S.deck[S.deck.length-1],false);f.classList.add('flyer','drag');
   Object.assign(f.style,{left:(dR.left-bR.left)+'px',top:(dR.top-bR.top)+'px',width:dR.width+'px',height:dR.height+'px',transform:'scale(1.06)'});
@@ -393,12 +442,34 @@ deckEl.addEventListener('pointerup',endDrag);deckEl.addEventListener('pointercan
   document.addEventListener('pointercancel',()=>{down=null},true);
   document.addEventListener('click',e=>{if(e.isTrusted&&Date.now()-sup<700&&e.target.closest('button')){e.stopPropagation();e.preventDefault()}},true);
 })();
-$('newBtn').onclick=()=>$('ovNew').classList.add('show');
+function askMode(first){$('newH').textContent=first?'Chơi bài gì?':'Bắt đầu ván mới?';$('newP').textContent=first?'Chọn kiểu chơi cho ván này.':'Chọn kiểu chơi. Bộ bài được xáo lại từ đầu.';
+  $('noNew').textContent=first?'Chơi tiếp ván trước ('+(S.mode==='lot'?'Rút Thăm':'Bài Hũ')+')':'Huỷ';$('noNew').hidden=first&&!S.started;$('ovNew').classList.add('show')}
+$('newBtn').onclick=()=>askMode(false);
 $('noNew').onclick=()=>$('ovNew').classList.remove('show');
 $('yesNew').onclick=()=>{S=fresh();save();render();$('ovNew').classList.remove('show')};
-$('helpBtn').onclick=()=>$('ovHelp').classList.add('show');
+// --- Rút thăm ---
+let lotDeck=[];
+function jqkRender(){const b=$('lotJQK');b.classList.toggle('on',!!S.noJQK);b.textContent=(S.noJQK?'☑':'☐')+' Bỏ J Q K khỏi bộ bài lật'}
+$('lotJQK').onclick=()=>{const keep=S.players;S=fresh('lot',!S.noJQK);S.players=keep;save();render();jqkRender()};
+function lotRender(){$('lotHint').hidden=S.players.length>0;$('lotL').innerHTML=S.players.map(p=>`<span class="pl">${esc(p.n)}<b>${p.v}</b></span>`).join('');$('lotGo').hidden=S.players.length<2}
+$('yesLot').onclick=()=>{S=fresh('lot');lotDeck=newDeck();save();render();$('ovNew').classList.remove('show');
+  $('lotC').innerHTML='';$('lotN').textContent='Lần lượt nhập tên rồi rút 1 lá';$('lotName').value='';lotReady();lotRender();jqkRender();$('ovLot').classList.add('show');setTimeout(()=>$('lotName').focus(),400)};
+function lotDup(){const n=$('lotName').value.trim().toLocaleUpperCase('vi');return !!n&&S.players.some(p=>p.n===n)}
+function lotReady(){const dup=lotDup();$('lotDraw').disabled=!$('lotName').value.trim()||dup;$('lotName').classList.toggle('dup',dup);
+  $('lotWarn').hidden=!dup;if(dup)$('lotWarn').textContent='Trùng tên'}
+$('lotName').addEventListener('input',lotReady);
+$('lotName').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('lotDraw').disabled)$('lotDraw').click()});
+$('lotDraw').onclick=()=>{const n=$('lotName').value.trim().toLocaleUpperCase('vi');if(!n||lotDup()){$('lotName').focus();return}A();
+  if(!lotDeck.length)lotDeck=newDeck();const c=lotDeck.pop(),v=PT(c[0])||10;
+  S.players.push({n,v});save();$('lotName').value='';$('lotName').blur();
+  const el=cardEl(c,false);$('lotC').innerHTML='';$('lotC').appendChild(el);swish();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.firstChild.classList.add('up')));
+  $('lotDraw').disabled=true;setTimeout(()=>{slap();$('lotN').innerHTML=`${esc(n)} giữ số <b style="font-size:1.4em">${v}</b>`;lotRender();render();lotReady()},480)};
+$('lotGo').onclick=()=>{$('ovLot').classList.remove('show');$('lotDraw').textContent='Rút thăm';$('msg').textContent='Bắt đầu! Nhìn 2 lá ngửa rồi kéo bài.';done()};
+$('helpBtn').onclick=()=>{const lot=S.mode==='lot';$('helpHu').hidden=lot;$('helpLot').hidden=!lot;$('ovHelp').classList.add('show')};
 $('helpOk').onclick=()=>$('ovHelp').classList.remove('show');
 render();setIdle(true);requestAnimationFrame(drawGuide);setTimeout(drawGuide,300);
+askMode(true);   // mở app là hỏi ngay chơi bài gì
 </script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
