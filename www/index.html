@@ -219,7 +219,7 @@ function TitleFx(h,kind,n){
     spin(){const [s]=pick(1);if(!s)return 0;paint(s);
       s.animate([{transform:'rotate(0)'},{transform:'rotate(1080deg)'}],{duration:1500,easing:'cubic-bezier(.4,0,.15,1)'}).onfinish=()=>clean(s);return 1600},
     // 789, Lừa Dối: 2 ký tự bị gieo xuống, nảy tưng tưng
-    dice(){const ss=pick(2);if(!ss.length)return 0;ss.forEach((s,i)=>{paint(s);const r=(R(1)<.5?-1:1)*(300+R(120));
+    dice(){const ss=pick(n||2);if(!ss.length)return 0;ss.forEach((s,i)=>{paint(s);const r=(R(1)<.5?-1:1)*(300+R(120));
       s.animate([{transform:'none',easing:'cubic-bezier(.3,.6,.5,1)'},{transform:`translateY(-.75em) rotate(${r*.45}deg)`,offset:.22,easing:'cubic-bezier(.6,0,1,.6)'},{transform:`translateY(0) rotate(${r*.85}deg)`,offset:.45,easing:'ease-out'},
         {transform:`translateY(-.3em) rotate(${r*.95}deg)`,offset:.6,easing:'ease-in'},{transform:`translateY(0) rotate(${r}deg)`,offset:.75,easing:'ease-out'},{transform:`translateY(-.1em) rotate(${r}deg)`,offset:.85,easing:'ease-in'},{transform:`translateY(0) rotate(${r}deg)`}],
         {duration:1400,delay:i*180}).onfinish=()=>clean(s)});return 1800},
